@@ -1,0 +1,11 @@
+{
+  "name": "bigbrother",
+  "private": true,
+  "scripts": {
+    "dev": "serve . -l 4288",
+    "start": "serve . -l 4288"
+  },
+  "devDependencies": {
+    "serve": "^14.2.5"
+  }
+}
