@@ -5,7 +5,6 @@
 
   var LINES = {
     plus: "+1 point!",
-    minus: "-1 point!",
     miss: "Empty lock... better luck next time!",
   };
 
@@ -17,18 +16,17 @@
   }
 
   function readOdds() {
-    var defaults = window.STAR_LOCK_ODDS || { plus: 1, minus: 1, miss: 1 };
+    var defaults = window.STAR_LOCK_ODDS || { plus: 1, miss: 1 };
     var params = new URLSearchParams(window.location.search);
     return {
       plus: parseWeight(params.get("plus"), defaults.plus),
-      minus: parseWeight(params.get("minus"), defaults.minus),
       miss: parseWeight(params.get("miss"), defaults.miss),
     };
   }
 
   function forcedOutcome() {
     var force = new URLSearchParams(window.location.search).get("force");
-    if (force === "plus" || force === "minus" || force === "miss") return force;
+    if (force === "plus" || force === "miss") return force;
     return null;
   }
 
@@ -36,13 +34,12 @@
     var forced = forcedOutcome();
     if (forced) return forced;
 
-    var total = odds.plus + odds.minus + odds.miss;
+    var total = odds.plus + odds.miss;
     if (total <= 0) return "miss";
 
     var ticket = crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
     var cursor = ticket * total;
     if ((cursor -= odds.plus) < 0) return "plus";
-    if ((cursor -= odds.minus) < 0) return "minus";
     return "miss";
   }
 

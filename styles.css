@@ -161,10 +161,6 @@ body {
   animation: rise 620ms cubic-bezier(0.16, 0.84, 0.28, 1) both;
 }
 
-.stage[data-outcome="minus"] .star {
-  transform: rotate(-10deg);
-}
-
 @keyframes key-insert {
   from {
     opacity: 0;
